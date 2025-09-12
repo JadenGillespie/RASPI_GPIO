@@ -15,13 +15,13 @@ class GPIO {
             if (line1 == NULL) {std::cout<<"Failed to get line " << line_num << "\n" ; exit(1) ;}
 
         if (!in_out_bool) { //open lines for output
-            if(gpiod_line_request_output(line1, "example1", 0)) { 
+            if(gpiod_line_request_output(line1, "output", 0)) { 
                 std::cout << "Failed to requst gpio output for line " <<line_num << "\n" ; exit(1) ; } 
             //0 if succesful, 1 if not 
         } 
 
         else if (in_out_bool) { //open lines for input
-            if(gpiod_line_request_input(line1, "example1")) {  
+            if(gpiod_line_request_input(line1, "input")) {  
                 std::cout<< "Failed to request input for line " << line_num << "\n" ; exit(1) ; } 
         }
     }
